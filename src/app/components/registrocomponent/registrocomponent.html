@@ -1,4 +1,3 @@
-
 <main class="registro-page">
   <div class="registro-card">
 
@@ -32,12 +31,12 @@
     <!-- Formulario -->
     <section class="registro-form-wrap">
 
-      <div class="registro-marca">
+      <a routerLink="/" class="registro-marca">
         <span class="registro-logo">
           <mat-icon>eco</mat-icon>
         </span>
         <span class="registro-marca-nombre">Mikhu<span>App</span></span>
-      </div>
+      </a>
 
       <h1>Crea tu cuenta</h1>
 
@@ -254,10 +253,21 @@
 
       </form>
 
-      <p class="registro-login">
-        ¿Ya tienes una cuenta?
-        <a routerLink="/login">Inicia sesión</a>
-      </p>
+      <!-- Login y volver al inicio -->
+      <div class="registro-acciones-pie">
+        <a routerLink="/" class="btn-volver">
+          <mat-icon>arrow_back</mat-icon>
+          Volver al inicio
+        </a>
+
+        <span class="separador-pie" aria-hidden="true">·</span>
+
+        <p class="registro-login">
+          ¿Ya tienes cuenta?
+          <a routerLink="/login">Inicia sesión</a>
+        </p>
+
+      </div>
 
     </section>
   </div>

@@ -105,8 +105,9 @@ export class Expiredcomponent implements OnInit{
         if (!this.idFamily) {
           console.log('El usuario no tiene una familia asociada');
         }
-        
+        else{
         this.Vencidos(this.idFamily);
+        }
 
       },
       error: (err) => {

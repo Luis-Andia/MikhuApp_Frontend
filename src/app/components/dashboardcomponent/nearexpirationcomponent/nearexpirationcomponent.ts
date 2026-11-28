@@ -106,8 +106,9 @@ export class Nearexpirationcomponent implements OnInit {
         if (!this.idFamily) {
           console.log('El usuario no tiene una familia asociada');
         }
-        
+        else{
         this.Proximosvencer(this.idFamily);
+        }
 
       },
       error: (err) => {

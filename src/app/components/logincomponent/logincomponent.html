@@ -1,7 +1,5 @@
-
 <main class="login-page">
   <div class="login-card">
-
     <!-- Panel izquierdo -->
     <aside class="login-panel">
       <span class="login-badge">
@@ -16,10 +14,7 @@
       </p>
 
       <div class="login-ilustracion">
-        <img
-          src="/mikhuapp-illustracion-ingredientes.png"
-          alt="Recipiente con frutas y verduras"
-        >
+        <img src="/mikhuapp-illustracion-ingredientes.png" alt="Recipiente con frutas y verduras" />
       </div>
 
       <p class="login-panel-pie">
@@ -30,7 +25,6 @@
 
     <!-- Formulario -->
     <section class="login-form-wrap">
-
       <div class="login-marca">
         <span class="login-logo">
           <mat-icon>eco</mat-icon>
@@ -39,20 +33,17 @@
       </div>
 
       <h1>Bienvenido de nuevo</h1>
-      <p class="login-desc">
-        Ingresa tus credenciales para acceder a tu hogar
-      </p>
+      <p class="login-desc">Ingresa tus credenciales para acceder a tu hogar</p>
 
       <form [formGroup]="formulario" (ngSubmit)="iniciarSesion()">
-
         <!-- Usuario -->
         <div class="campo-grupo">
           <label for="username">Nombre de usuario</label>
           <mat-form-field appearance="outline" class="campo" subscriptSizing="dynamic">
-            <input matInput id="username" formControlName="username" autocomplete="username">
+            <input matInput id="username" formControlName="username" autocomplete="username" />
             <mat-icon matSuffix>person_outline</mat-icon>
             @if (formulario.controls.username.touched && formulario.controls.username.invalid) {
-            <p class="field-error">*Ingresa tu usuario.</p>
+              <p class="field-error">*Ingresa tu usuario.</p>
             }
           </mat-form-field>
         </div>
@@ -61,14 +52,23 @@
         <div class="campo-grupo">
           <label for="contrasena">Contraseña</label>
 
-          <mat-form-field
-            appearance="outline"
-            class="campo"
-            subscriptSizing="dynamic"
-          >
-            <input matInput id="password" formControlName="password" [type]="hide ? 'password' : 'text'" autocomplete="current-password">
+          <mat-form-field appearance="outline" class="campo" subscriptSizing="dynamic">
+            <input
+              matInput
+              id="password"
+              formControlName="password"
+              [type]="hide ? 'password' : 'text'"
+              autocomplete="current-password"
+            />
 
-            <button mat-icon-button matSuffix type="button" (click)="clickEvent($event)" [attr.aria-label]="hide ? 'Mostrar contraseña' : 'Ocultar contraseña'" [attr.aria-pressed]="!hide">
+            <button
+              mat-icon-button
+              matSuffix
+              type="button"
+              (click)="clickEvent($event)"
+              [attr.aria-label]="hide ? 'Mostrar contraseña' : 'Ocultar contraseña'"
+              [attr.aria-pressed]="!hide"
+            >
               <mat-icon> {{ hide ? 'visibility' : 'visibility_off' }} </mat-icon>
             </button>
             @if (formulario.controls.password.touched && formulario.controls.password.invalid) {
@@ -89,15 +89,23 @@
           Iniciar sesión
           <mat-icon iconPositionEnd>arrow_forward</mat-icon>
         </button>
-
       </form>
 
-      <!-- Registro -->
-      <p class="login-registro">
-        ¿No tienes cuenta?
-        <a routerLink="/registro">Regístrate</a>
-      </p>
+      <!-- Registro y volver al inicio -->
+      <div class="login-acciones-pie">
+        <a routerLink="/" class="btn-volver">
+          <mat-icon>arrow_back</mat-icon>
+          Volver al inicio
+        </a>
 
+        <span class="separador-pie" aria-hidden="true">·</span>
+
+        <p class="login-registro">
+          ¿No tienes cuenta?
+          <a routerLink="/registro">Regístrate</a>
+        </p>
+
+      </div>
     </section>
   </div>
 </main>

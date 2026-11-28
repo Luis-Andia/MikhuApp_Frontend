@@ -93,8 +93,10 @@ export class Ingredientavailablecomponent implements OnInit {
         if (!this.idFamily) {
           console.log('El usuario no tiene una familia asociada');
         }
+        else{
         
         this.IngredientesDisponibles(this.idFamily);
+        }
 
       },
       error: (err) => {

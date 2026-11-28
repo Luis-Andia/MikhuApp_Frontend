@@ -1,4 +1,3 @@
-
 :host {
   --mikhu-green: #2E7D5B;
   --mikhu-green-dark: #1F3A33;
@@ -135,10 +134,13 @@
 }
 
 .registro-marca {
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  align-self: flex-start;
   gap: 10px;
   margin-bottom: 30px;
+  text-decoration: none;
+  color: inherit;
 }
 
 .registro-logo {
@@ -150,6 +152,11 @@
   border-radius: 12px;
   background: var(--mikhu-mint-soft);
   color: var(--mikhu-green);
+  transition: background-color .2s ease;
+}
+
+.registro-marca:hover .registro-logo {
+  background: #D5F3E4;
 }
 
 .registro-logo mat-icon {
@@ -425,10 +432,19 @@ form {
   line-height: 18px;
 }
 
-/* Enlace al login */
+/* Fila inferior: login + volver al inicio */
+
+.registro-acciones-pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+}
 
 .registro-login {
-  margin: 25px 0 0;
+  margin: 0;
   font-size: 13px;
   text-align: center;
   color: var(--mikhu-muted);
@@ -444,6 +460,37 @@ form {
   text-decoration: underline;
 }
 
+.separador-pie {
+  color: #9AA8A2;
+  font-size: 14px;
+}
+
+.btn-volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mikhu-muted);
+  text-decoration: none;
+  transition: color .2s ease, transform .15s ease;
+}
+
+.btn-volver:hover {
+  color: var(--mikhu-green);
+}
+
+.btn-volver:active {
+  transform: translateX(-2px);
+}
+
+.btn-volver mat-icon {
+  width: 17px;
+  height: 17px;
+  font-size: 17px;
+  line-height: 17px;
+}
+
 /* Pie de página */
 
 .registro-footer {
@@ -455,10 +502,13 @@ form {
   color: var(--mikhu-muted);
 }
 
+.btn-volver:focus-visible,
+.registro-marca:focus-visible,
 .btn-registro:focus-visible,
 .registro-login a:focus-visible {
   outline: 2px solid var(--mikhu-green-dark);
   outline-offset: 2px;
+  border-radius: 6px;
 }
 
 /* Adaptación a pantallas medianas */

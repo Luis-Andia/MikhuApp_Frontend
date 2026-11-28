@@ -65,8 +65,9 @@ export class Lowstockitemscomponent implements OnInit{
         if (!this.idFamily) {
           console.log('El usuario no tiene una familia asociada');
         }
-        
+        else{
         this.bajoStock(this.idFamily);
+        }
 
       },
       error: (err) => {

@@ -1,4 +1,3 @@
-
 :host {
   display: flex;
   flex-direction: column;
@@ -121,11 +120,15 @@
   justify-content: center;
 }
 
+/* Logo / marca clicable */
 .login-marca {
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  align-self: flex-start;
   gap: 8px;
   margin-bottom: 32px;
+  text-decoration: none;
+  color: inherit;
 }
 
 .login-logo {
@@ -136,6 +139,11 @@
   border-radius: 12px;
   background: #E8FAF1;
   color: #2E7D5B;
+  transition: background-color 0.2s ease;
+}
+
+.login-marca:hover .login-logo {
+  background: #D5F3E4;
 }
 
 .login-logo mat-icon {
@@ -289,9 +297,18 @@ form {
   line-height: 20px;
 }
 
-/* ===== Enlace de registro ===== */
+/* ===== Fila inferior: registro + volver al inicio ===== */
+.login-acciones-pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+
 .login-registro {
-  margin: 24px 0 0;
+  margin: 0;
   font-size: 14px;
   text-align: center;
   color: #5F6F69;
@@ -307,6 +324,37 @@ form {
   text-decoration: underline;
 }
 
+.separador-pie {
+  color: #9AA8A2;
+  font-size: 14px;
+}
+
+.btn-volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #5F6F69;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-volver:hover {
+  color: #2E7D5B;
+}
+
+.btn-volver:active {
+  transform: translateX(-2px);
+}
+
+.btn-volver mat-icon {
+  width: 17px;
+  height: 17px;
+  font-size: 17px;
+  line-height: 17px;
+}
+
 /* ===== Pie de página ===== */
 .login-footer {
   padding: 24px 16px;
@@ -318,10 +366,13 @@ form {
 }
 
 /* ===== Accesibilidad ===== */
+.btn-volver:focus-visible,
+.login-marca:focus-visible,
 .btn-login:focus-visible,
 .login-registro a:focus-visible {
   outline: 2px solid #1F3A33;
   outline-offset: 2px;
+  border-radius: 6px;
 }
 
 /* ===== Diseño responsive ===== */
