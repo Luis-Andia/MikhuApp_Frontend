@@ -12,7 +12,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
     return next(req);
   }
 
-  // No enviar token en las peticiones públicas
+   // No enviar token en las peticiones públicas
   const isLogin = req.url.includes('/login');
   const isCountryRequest = req.url.includes('/api/countries');
   const isUserRegistration =
